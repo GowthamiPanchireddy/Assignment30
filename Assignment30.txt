@@ -1,0 +1,81 @@
+Part A: Short Questions
+1. What does the className property in JavaScript do?
+ANS:-The className property gets or sets the entire list of CSS classes assigned to an HTML element as a single string.
+
+2. How can you retrieve the class name of an HTML element using JavaScript?
+ANS:-You can retrieve it using:
+        let name = element.className;
+
+3. Explain the difference between className and classList.
+ANS:-className:
+     *Returns all classes as one string.
+     *Setting it replaces all existing classes.
+     classList:
+     *Returns a DOMTokenList (like an array of individual class names).
+     *Allows adding, removing, toggling, and checking classes without removing others.
+
+4. Can an element have multiple class names? How?
+ANS:-Yes. Multiple classes can be added by separating them with spaces:
+      <div class="box highlight active"></div>
+
+5. Write a JavaScript statement to set the class name of a paragraph to “highlight”.
+ANS:-document.querySelector("p").className = "highlight";
+
+Part B: Coding Questions
+6. Write a program that changes the class of a div when a button is clicked.
+ANS:-<div id="myDiv" class="box">This is a div</div>
+<button onclick="changeClass()">Change Class</button>
+<script>
+function changeClass() {
+    document.getElementById("myDiv").className = "newBox";
+}
+</script>
+
+
+7. Write a program that adds a class to an element without removing the existing ones using classList.
+ANS:-<p id="text" class="para">Hello</p>
+<button onclick="addClass()">Add Class</button>
+<script>
+function addClass() {
+    document.getElementById("text").classList.add("highlight");
+}
+</script>
+
+
+8. Create a web page that toggles between two class names (e.g., "dark" and "light") when a button is clicked.
+ANS:-<style>
+.dark { background:black; color:white; padding:20px; }
+.light { background:white; color:black; padding:20px; }
+</style>
+<div id="theme" class="light">Theme Box</div>
+<button onclick="toggleTheme()">Toggle Theme</button>
+<script>
+function toggleTheme() {
+    let box = document.getElementById("theme");
+    box.classList.toggle("dark");
+    box.classList.toggle("light");
+}
+</script>
+
+
+9. Write a JavaScript function that displays the current class name of an element using an alert.
+ANS:-<div id="info" class="panel active"></div>
+<button onclick="showClass()">Show Class</button>
+<script>
+function showClass() {
+    let className = document.getElementById("info").className;
+    alert("Current class: " + className);
+}
+</script>
+
+
+10. Write a JavaScript program that removes a specific class from all div elements on the page.
+ANS:-<button onclick="removeHighlight()">Remove 'highlight' Class</button>
+<script>
+function removeHighlight() {
+    let divs = document.querySelectorAll("div");
+    divs.forEach(div => {
+        div.classList.remove("highlight");
+    });
+}
+</script>
